@@ -46,7 +46,7 @@ input:not([type=checkbox]):focus{outline:0;border-color:light-dark(#0e8f6e,#8fdc
 <div class="art" aria-hidden="true"><svg viewBox="0 0 800 900" preserveAspectRatio="none"><path class="g" d="M0 150H800M0 300H800M0 600H800M0 750H800"/><path class="fd" d="M800 450C740 470 690 690 560 690S400 560 330 450Z"/><path class="fu" d="M330 450C250 330 140 190 0 130V450Z"/><path class="z" d="M0 450H800"/><path class="d" d="M800 450C740 470 690 690 560 690S400 560 330 450"/><path class="u" d="M330 450C250 330 140 190 0 130"/></svg></div>
 <script>
 (()=>{
-const CFG={"salt":"cuFKcRxKKN3MAgRd0I5wqw==","it":600000,"v":"c050a6338774"},KEY='fs2-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const CFG={"salt":"cuFKcRxKKN3MAgRd0I5wqw==","it":600000,"v":"472ccc9dcd00"},KEY='fs2-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const norm=s=>s.normalize('NFKC').trim();
 const derive=async(u,p)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(u).toLowerCase()+'\n'+norm(p)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(CFG.salt),iterations:CFG.it},k,{name:'AES-GCM',length:256},true,['decrypt'])};
 let bin=null;const load=()=>bin||(bin=fetch('data.bin?v='+CFG.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;const e=Error('net');e.net=1;throw e}));
