@@ -9,34 +9,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('fs2-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style id="lockcss">
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 20px;background:#00463c;color:#fff;font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif}
-form{width:100%;max-width:360px;display:grid;gap:18px}
-h1{margin:0 0 6px;font:700 34px/1.25 "Alexandria","IBM Plex Sans Arabic",sans-serif}
-.f{display:grid;gap:6px}.f>label{font-weight:600}
-input:not([type=checkbox]){width:100%;min-height:50px;font:inherit;font-size:17px;padding:10px 14px;border:1px solid transparent;border-radius:8px;background:#fff;color:#12221e;direction:ltr;text-align:left}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(420px,1fr) minmax(0,1.35fr);background:light-dark(#f2f5f4,#0b1512);color:light-dark(#10211d,#e8f0ed);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif}
+.in{display:grid;place-items:center;padding:32px 24px}
+form{width:100%;max-width:372px;display:grid;gap:20px}
+.mark{width:52px;height:52px;display:block;margin-bottom:26px}.mark rect{fill:light-dark(#07352e,#e6f5c8)}.mark path{fill:none;stroke:light-dark(#e6f5c8,#07352e);stroke-width:3.4;stroke-linecap:round}.mark circle{fill:light-dark(#e6f5c8,#07352e)}
+h1{margin:0;font:700 32px/1.35 "Alexandria","IBM Plex Sans Arabic",sans-serif}.hi{margin:4px 0 0;color:light-dark(#54665f,#a0b3ac)}
+.f{display:grid;gap:6px}.f>label{font-weight:600;font-size:15px}
+input:not([type=checkbox]){width:100%;min-height:52px;font:inherit;font-size:17px;padding:10px 14px;border:1px solid light-dark(#83978f,#5c7a6f);border-radius:10px;background:light-dark(#fff,#12201c);color:inherit;direction:ltr;text-align:left}
+input:not([type=checkbox]):focus{outline:0;border-color:light-dark(#0e8f6e,#8fdcc0);box-shadow:0 0 0 3px light-dark(rgba(14,143,110,.2),rgba(143,220,192,.25))}
 .pw{position:relative}.pw input{padding-right:74px}
-.pw button{position:absolute;inset-block:3px;right:3px;min-width:66px;border:0;border-radius:6px;background:none;color:#00463c;font:inherit;font-weight:600;cursor:pointer}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:#e6f5c8;margin:0}
-.go{min-height:52px;border:0;border-radius:8px;background:#e6f5c8;color:#00332b;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.go:hover{background:#f1fadd}.go[disabled]{opacity:.7;cursor:progress}
-:focus-visible{outline:3px solid #ff9d8c;outline-offset:2px}
-#er{margin:0;color:#ffc4b8;font-weight:600;min-height:1.65em}
+.pw button{position:absolute;inset-block:4px;right:4px;min-width:62px;border:0;border-radius:7px;background:none;color:light-dark(#08614f,#8fdcc0);font:inherit;font-weight:600;cursor:pointer}.pw button:hover{background:light-dark(#edf2f0,#1a2c27)}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-block:-6px}.ck input{width:21px;height:21px;accent-color:light-dark(#0a5c4b,#8fdcc0);margin:0}
+.go{min-height:52px;border:0;border-radius:10px;background:light-dark(#0a5c4b,#e6f5c8);color:light-dark(#fff,#08251f);font:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:background .15s}.go:hover{background:light-dark(#084b3d,#f2fadf)}.go:active{transform:translateY(1px)}.go[disabled]{opacity:.7;cursor:progress}
+:focus-visible{outline:3px solid light-dark(#0e8f6e,#8fdcc0);outline-offset:2px}
+#er{margin:0;padding:10px 14px;border-radius:10px;background:light-dark(#fce9e5,#43211b);color:light-dark(#b93620,#ff937f);font-weight:600}#er:empty{padding:0;margin-top:-20px;height:0;background:none}
+.art{background:light-dark(#07352e,#081f1a);position:relative;overflow:hidden}.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .z{stroke:rgba(255,255,255,.28)}.art .g{stroke:rgba(255,255,255,.08)}.art .z,.art .g,.art .d,.art .u{fill:none;vector-effect:non-scaling-stroke}.art .d{stroke:#ff8b74}.art .u{stroke:#e6f5c8}.art .d,.art .u{stroke-width:4;stroke-linecap:round}.art .fd{fill:#000;opacity:.2}.art .fu{fill:#e6f5c8;opacity:.13}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(110px,20vh,170px) 1fr}.art{order:-1}.in{padding-block:28px 40px;align-items:start}.mark{width:44px;height:44px;margin-bottom:18px}h1{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.art svg{animation:rv 1.3s cubic-bezier(.4,0,.2,1) both}@keyframes rv{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}}
 </style>
 </head>
 <body>
-<form id="lf" novalidate>
-<h1>تسجيل الدخول</h1>
+<main class="in"><form id="lf" novalidate>
+<div><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11"/><path d="M31 11.5C27 12 25.5 28.5 19 28.5S13 17 8.5 12.5"/><circle cx="8.5" cy="12.5" r="3"/></svg><h1>تسجيل الدخول</h1><p class="hi">النظام خاص، وبيتفتح لأصحابه بس.</p></div>
 <div class="f"><label for="lu">اسم المستخدم</label><input id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
 <div class="f"><label for="lp">الباسورد</label><div class="pw"><input id="lp" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="er"><button type="button" id="ls" aria-label="اظهر الباسورد" aria-pressed="false">اظهر</button></div></div>
+<p id="er" role="alert"></p>
 <label class="ck"><input type="checkbox" id="lr"> افتكرني على الجهاز ده</label>
 <button class="go" id="lg">ادخل</button>
-<p id="er" role="alert"></p>
 <noscript><p>الصفحة محتاجة JavaScript عشان تفتح.</p></noscript>
-</form>
+</form></main>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 800 900" preserveAspectRatio="none"><path class="g" d="M0 150H800M0 300H800M0 600H800M0 750H800"/><path class="fd" d="M800 450C740 470 690 690 560 690S400 560 330 450Z"/><path class="fu" d="M330 450C250 330 140 190 0 130V450Z"/><path class="z" d="M0 450H800"/><path class="d" d="M800 450C740 470 690 690 560 690S400 560 330 450"/><path class="u" d="M330 450C250 330 140 190 0 130"/></svg></div>
 <script>
 (()=>{
-const CFG={"salt":"cuFKcRxKKN3MAgRd0I5wqw==","it":600000,"v":"bf639c40064e"},KEY='fs2-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const CFG={"salt":"cuFKcRxKKN3MAgRd0I5wqw==","it":600000,"v":"c050a6338774"},KEY='fs2-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const norm=s=>s.normalize('NFKC').trim();
 const derive=async(u,p)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(u).toLowerCase()+'\n'+norm(p)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(CFG.salt),iterations:CFG.it},k,{name:'AES-GCM',length:256},true,['decrypt'])};
 let bin=null;const load=()=>bin||(bin=fetch('data.bin?v='+CFG.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;const e=Error('net');e.net=1;throw e}));
