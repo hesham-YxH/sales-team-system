@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="lockcss">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 20px;background:#00463c;color:#fff;font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif}
+form{width:100%;max-width:360px;display:grid;gap:18px}
+h1{margin:0 0 6px;font:700 34px/1.25 "Alexandria","IBM Plex Sans Arabic",sans-serif}
+.f{display:grid;gap:6px}.f>label{font-weight:600}
+input:not([type=checkbox]){width:100%;min-height:50px;font:inherit;font-size:17px;padding:10px 14px;border:1px solid transparent;border-radius:8px;background:#fff;color:#12221e;direction:ltr;text-align:left}
+.pw{position:relative}.pw input{padding-right:74px}
+.pw button{position:absolute;inset-block:3px;right:3px;min-width:66px;border:0;border-radius:6px;background:none;color:#00463c;font:inherit;font-weight:600;cursor:pointer}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:#e6f5c8;margin:0}
+.go{min-height:52px;border:0;border-radius:8px;background:#e6f5c8;color:#00332b;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.go:hover{background:#f1fadd}.go[disabled]{opacity:.7;cursor:progress}
+:focus-visible{outline:3px solid #ff9d8c;outline-offset:2px}
+#er{margin:0;color:#ffc4b8;font-weight:600;min-height:1.65em}
+</style>
+</head>
+<body>
+<form id="lf" novalidate>
+<h1>تسجيل الدخول</h1>
+<div class="f"><label for="lu">اسم المستخدم</label><input id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+<div class="f"><label for="lp">الباسورد</label><div class="pw"><input id="lp" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="er"><button type="button" id="ls" aria-label="اظهر الباسورد" aria-pressed="false">اظهر</button></div></div>
+<label class="ck"><input type="checkbox" id="lr"> افتكرني على الجهاز ده</label>
+<button class="go" id="lg">ادخل</button>
+<p id="er" role="alert"></p>
+<noscript><p>الصفحة محتاجة JavaScript عشان تفتح.</p></noscript>
+</form>
+<script>
+(()=>{
+const CFG={"salt":"cuFKcRxKKN3MAgRd0I5wqw==","it":600000,"v":"bf639c40064e"},KEY='fs2-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const norm=s=>s.normalize('NFKC').trim();
+const derive=async(u,p)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(u).toLowerCase()+'\n'+norm(p)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(CFG.salt),iterations:CFG.it},k,{name:'AES-GCM',length:256},true,['decrypt'])};
+let bin=null;const load=()=>bin||(bin=fetch('data.bin?v='+CFG.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{bin=null;const e=Error('net');e.net=1;throw e}));
+const unpack=async key=>{const b=await load(),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())};
+const store=(s,f)=>{try{return f(window[s])}catch(e){return null}};
+const forget=()=>{for(const s of['localStorage','sessionStorage'])store(s,x=>x.removeItem(KEY))};
+const addJs=(code,src)=>new Promise(ok=>{const s=document.createElement('script');if(src){s.src=src;s.onload=s.onerror=ok;document.head.append(s)}else{s.textContent=code;document.body.append(s);ok()}});
+async function run(p){
+ window.__FILES=p.files;window.__LOCK={out(){forget();location.reload()}};
+ const st=document.createElement('style');st.textContent=p.css;document.head.append(st);$('lockcss').remove();document.title=p.title;
+ for(const c of p.head)await addJs(c);document.body.innerHTML=p.body;
+ await Promise.all(p.ext.map(u=>Promise.race([addJs('',u),new Promise(r=>setTimeout(r,6000))])));
+ for(const c of p.js)await addJs(c);
+}
+const busy=on=>{$('lg').disabled=on;$('lg').textContent=on?'بيفتح…':'ادخل'};
+const NET='مقدرش يحمّل النظام. اتأكد من النت وجرّب تاني.';
+$('ls').onclick=()=>{const i=$('lp'),s=i.type==='password';i.type=s?'text':'password';$('ls').textContent=s?'اخفي':'اظهر';$('ls').setAttribute('aria-pressed',s);$('ls').setAttribute('aria-label',s?'اخفي الباسورد':'اظهر الباسورد')};
+$('lf').onsubmit=async e=>{
+ e.preventDefault();const u=$('lu').value,p=$('lp').value;$('er').textContent='';
+ if(!norm(u)||!norm(p)){$('er').textContent='اكتب اسم المستخدم والباسورد.';$(norm(u)?'lp':'lu').focus();return}
+ busy(true);let d=null;
+ try{const k=await derive(u,p);d=await unpack(k);const raw=b64(await crypto.subtle.exportKey('raw',k));store($('lr').checked?'localStorage':'sessionStorage',x=>x.setItem(KEY,raw))}
+ catch(x){busy(false);$('er').textContent=x.net?NET:'اسم المستخدم أو الباسورد غلط.';if(!x.net)$('lp').select();return}
+ run(d);
+};
+(async()=>{
+ const raw=store('sessionStorage',x=>x.getItem(KEY))||store('localStorage',x=>x.getItem(KEY));if(!raw){$('lu').focus();return}
+ busy(true);let d=null;try{d=await unpack(await crypto.subtle.importKey('raw',un(raw),'AES-GCM',false,['decrypt']))}catch(x){busy(false);if(x.net)$('er').textContent=NET;else forget();return}
+ run(d);
+})();
+})();
+</script>
+</body>
+</html>
